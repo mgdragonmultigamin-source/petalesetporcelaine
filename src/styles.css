@@ -1,0 +1,121 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-rose: #F2A7BB;
+  --color-rose-light: #FBD9E5;
+  --color-rose-dark: #D4748A;
+  --color-creme: #FFF8F0;
+  --color-creme-dark: #F5EAD8;
+  --color-or: #C9A84C;
+  --color-or-light: #E8D4A0;
+  --color-brun: #8B5E52;
+  --color-texte: #3D2B1F;
+  --font-playfair: 'Playfair Display', serif;
+  --font-lato: 'Lato', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #FFF8F0;
+  color: #3D2B1F;
+  font-family: 'Lato', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #F2A7BB;
+  border-radius: 3px;
+}
+
+/* Animations CSS */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes floatPetal {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.animate-float {
+  animation: floatPetal 4s ease-in-out infinite;
+}
+
+/* Hero decorative gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #FFF8F0 0%, #FBD9E5 40%, #F2A7BB 100%);
+}
+
+/* Gold divider */
+.divider-or {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  margin: 1rem auto;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(242, 167, 187, 0.3);
+}
+
+/* Section reveal (used with JS IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stars */
+.star {
+  color: #C9A84C;
+}
